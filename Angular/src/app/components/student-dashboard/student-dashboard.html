@@ -1,0 +1,74 @@
+<div class="d-flex justify-content-center align-items-center min-vh-100 no-scroll">
+  <div class="col-md-8 profile-container">
+
+    <!-- My Profile Heading (only in view mode) -->
+    <h2 *ngIf="!isEditing" class="fw-bold text-gradient mb-4 text-center">My Profile</h2>
+
+    <!-- Messages -->
+    <div *ngIf="errorMessage" class="alert alert-danger">{{ errorMessage }}</div>
+    <div *ngIf="successMessage" class="alert alert-success">{{ successMessage }}</div>
+
+    <!-- View Mode -->
+    <div *ngIf="student && !isEditing && !isLoading" class="card profile-card shadow-lg border-0 p-3">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-white">Student Information</h5>
+        <button class="btn btn-gradient btn-sm" (click)="toggleEdit()">
+          <i class="fas fa-edit me-1"></i>Edit
+        </button>
+      </div>
+      <div class="card-body text-start fs-5">
+        <p class="profile-item"><strong>Roll Number:</strong> {{ student.rollNumber }}</p>
+        <hr>
+        <p class="profile-item"><strong>Name:</strong> {{ student.name }}</p>
+        <hr>
+        <p class="profile-item"><strong>Email:</strong> {{ student.email }}</p>
+        <hr>
+        <p class="profile-item"><strong>Phone:</strong> {{ student.phone }}</p>
+        <hr>
+        <p class="profile-item"><strong>Course:</strong> {{ student.course }}</p>
+        <hr>
+        <p class="profile-item"><strong>Department:</strong> {{ student.department }}</p>
+      </div>
+    </div>
+
+    <!-- Edit Mode -->
+    <div *ngIf="isEditing && student" class="card shadow-lg border-0 p-3 edit-card">
+      <div class="card-header text-dark text-center">
+        <h5 class="mb-0">Edit Profile</h5>
+      </div>
+      <div class="card-body text-start fs-5">
+        <form [formGroup]="editForm" (ngSubmit)="onSubmit()">
+          <div class="mb-3">
+            <label class="form-label">Name</label>
+            <input type="text" formControlName="name" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Phone</label>
+            <input type="text" formControlName="phone" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" formControlName="email" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Roll Number</label>
+            <input type="text" formControlName="rollNumber" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Course</label>
+            <input type="text" formControlName="course" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Department</label>
+            <input type="text" formControlName="department" class="form-control">
+          </div>
+          <button type="submit" class="btn btn-success me-2" [disabled]="isLoading || editForm.invalid">
+            Save Changes
+          </button>
+          <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Cancel</button>
+        </form>
+      </div>
+    </div>
+
+  </div>
+</div>

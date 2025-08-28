@@ -1,0 +1,70 @@
+/* 🌐 Navbar Styling */
+.custom-navbar {
+  background: linear-gradient(135deg, #0d1b2a, #1e3c72, #2a5298);
+  padding: 0.8rem 1rem;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+/* Brand (Professional Look) */
+.custom-navbar .navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  font-family: 'Roboto Slab', serif;
+  color: #f4c542 !important;   /* ✅ Professional Gold Accent */
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+  transition: color 0.3s ease;
+}
+
+.custom-navbar .navbar-brand:hover {
+  color: #ffd95e !important;   /* Slightly lighter gold on hover */
+}
+
+/* Nav Links */
+.custom-navbar .nav-link {
+  color: #e0e0e0 !important;
+  font-weight: 500;
+  margin: 0 10px;
+  position: relative;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+
+.custom-navbar .nav-link.active {
+  color: #fff !important;
+  font-weight: 600;
+}
+
+/* Animated underline */
+.custom-navbar .nav-link::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 0%;
+  height: 2px;
+  background-color: #f4c542;
+  transition: width 0.3s ease-in-out;
+}
+
+.custom-navbar .nav-link:hover::after,
+.custom-navbar .nav-link.active::after {
+  width: 100%;
+}
+
+/* 🔴 Logout Button Style */
+.custom-navbar .logout-link {
+  background: #ff5252;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 6px 14px;
+  border-radius: 20px;
+  transition: all 0.3s ease-in-out;
+}
+
+.custom-navbar .logout-link:hover {
+  background: #ff1744;
+  box-shadow: 0 0 10px rgba(255, 23, 68, 0.6);
+  transform: translateY(-2px);
+}

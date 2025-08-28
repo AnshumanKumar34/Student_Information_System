@@ -1,0 +1,113 @@
+/* Disable scrolling globally */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;  /* disables scroll */
+  background-color: #0b1a33; /* matches your theme */
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* Main container */
+.no-scroll {
+  overflow: hidden;
+}
+
+/* Profile container centered */
+.profile-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  text-align: center;
+}
+
+/* Profile heading */
+.text-gradient {
+  font-size: 2rem;
+  font-weight: bold;
+  text-align: center;
+  color: #9d8df1; /* soft gradient-style purple */
+}
+
+/* Profile card (View mode) */
+.profile-card {
+  width: 100%;
+  max-width: 700px;           /* reduced from 750px */
+  margin: 0 auto;
+  border-radius: 16px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Hide scrollbar but keep scroll functionality */
+body, .edit-card, .home-scrollable {
+  overflow-y: scroll;              /* enables scrolling */
+  scrollbar-width: none;           /* Firefox */
+  -ms-overflow-style: none;        /* Internet Explorer 10+ */
+}
+
+body::-webkit-scrollbar,
+.edit-card::-webkit-scrollbar,
+.home-scrollable::-webkit-scrollbar {
+  display: none;                   /* Chrome, Safari, Edge */
+}
+
+
+
+/* Edit card (Edit mode) */
+.edit-card {
+  width: 100%;
+  max-width: 700px;
+  max-height: 85vh;           /* limits vertical height */
+  margin: 60px auto 0 auto;   /* spacing from top */
+  border-radius: 16px;
+  background: #ffffff;
+  overflow-y: auto;           /* enables internal scroll if content overflows */
+  padding-bottom: 20px;       /* adds breathing room at bottom */
+}
+
+
+
+
+/* Card header */
+.card-header {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: white;
+  font-weight: bold;
+  padding: 12px 20px;
+  border-top-left-radius: 16px;
+  border-top-right-radius: 16px;
+}
+
+/* Card body */
+.card-body {
+  padding: 20px;
+  text-align: left;
+  font-size: 1.1rem;
+}
+
+/* Profile info items */
+.profile-item {
+  margin: 8px 0;
+  font-size: 1.1rem;
+}
+
+/* Buttons */
+.btn-gradient {
+  background: linear-gradient(90deg, #6a11cb, #2575fc);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  transition: 0.3s ease;
+}
+
+.btn-gradient:hover {
+  opacity: 0.9;
+}
+
+.btn {
+  border-radius: 8px !important;
+}

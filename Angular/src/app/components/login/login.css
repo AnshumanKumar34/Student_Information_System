@@ -1,0 +1,90 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(135deg, #0a192f, #000000);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
+}
+
+.login-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 100%;
+  max-width: 900px;
+  padding: 20px;
+  z-index: 10;
+}
+
+
+.login-box {
+  display: flex;
+  flex-direction: row;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 15px;
+  overflow: hidden;
+  width: 100%;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(8px);
+}
+
+
+/* Left image */
+.login-image {
+  background: rgba(249, 249, 255, 0.9);
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.login-image img {
+  max-width: 70%;
+  height: auto;
+}
+
+/* Right form */
+.login-form {
+  flex: 1;
+  background: transparent;
+}
+
+/* Inputs */
+.form-control {
+  border-radius: 8px;
+  padding: 10px;
+}
+
+/* Gradient button */
+.btn-login {
+  border-radius: 8px;
+  padding: 10px;
+  font-weight: 600;
+  background: linear-gradient(to right, #4f46e5, #9333ea);
+  border: none;
+  color: white;
+  transition: 0.3s ease-in-out;
+}
+
+.btn-login:hover {
+  background: linear-gradient(to right, #4338ca, #7e22ce);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .login-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .login-image {
+    padding: 20px;
+  }
+
+  .login-form {
+    padding: 30px 20px;
+  }
+}
